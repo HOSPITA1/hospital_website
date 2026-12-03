@@ -9,13 +9,7 @@ export default function Header() {
   const [openDropdown, setOpenDropdown] = useState(null)
   const headerRef = useRef(null)
   const location = useLocation()
-  const links = [
-    ['Departments', '/departments'], ['Our Doctors', '/doctors'],
-    ['Patient Information', '/patient-information'], ['News', '/news'], ['Contact', '/contact'],
-  ]
-  const serviceLinks = [
-    ...services.filter(({ slug }) => ['outpatient-services', 'maternity-newborn', 'emergency-care', 'radiology-imaging'].includes(slug)),
-  ]
+  const links = [['Patient Information', '/patient-information'], ['Contact', '/contact']]
   const closeNavigation = () => {
     setOpenDropdown(null)
     setMobileOpen(false)
@@ -86,15 +80,15 @@ export default function Header() {
     <>
       <div className="topbar">
         <div className="container topbar-inner">
-          <span>Trusted care, close to home</span>
-          <div><a href={`tel:${hospitalConfig.emergency}`}><Phone size={15}/> Emergency: {hospitalConfig.emergency}</a></div>
+          <span>{hospitalConfig.tagline}</span>
+          <div><a href={`tel:${hospitalConfig.phone.replace(/\s/g, '')}`}><Phone size={15}/> Call {hospitalConfig.phone}</a></div>
         </div>
       </div>
       <header className="header" ref={headerRef}>
         <div className="container nav-wrap">
           <Link className="brand" to="/" onClick={closeNavigation}>
             <img src={hospitalConfig.logo} alt="" />
-            <div><strong>{hospitalConfig.shortName}</strong><span>HOSPITAL</span></div>
+            <div><strong>{hospitalConfig.shortName}</strong><span>MEDICAL CENTRE · KISUMU</span></div>
           </Link>
           <button className="menu-button" type="button" aria-label="Toggle navigation" aria-expanded={mobileOpen} aria-controls="main-navigation" onClick={() => {
             setMobileOpen(!mobileOpen)
@@ -105,19 +99,19 @@ export default function Header() {
           <nav className={mobileOpen ? 'nav open' : 'nav'} id="main-navigation" aria-label="Main navigation">
             <NavLink to="/" end onClick={closeNavigation} className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
             {renderDropdown('about', 'About Us', location.pathname === '/about', [
-              { label: 'About CityCare', to: '/about' },
-              { label: 'Mission & Values', to: '/about#values' },
+              { label: 'About Grays', to: '/about' },
+              { label: 'Facility & Registration', to: '/about#facility-records' },
             ])}
             {renderDropdown('services', 'Services', location.pathname.startsWith('/services'), [
               { label: 'All Services', to: '/services' },
-              ...serviceLinks.map(({ name, slug }) => ({ label: name, to: `/services/${slug}` })),
+              ...services.map(({ name, slug }) => ({ label: name, to: `/services/${slug}` })),
             ])}
             {links.map(([label, to]) => (
               <NavLink key={to} to={to} onClick={closeNavigation} className={({ isActive }) => isActive ? 'active' : ''}>
                 {label}
               </NavLink>
             ))}
-            <Link className="button nav-appointment" to="/appointment" onClick={closeNavigation}>Book Appointment</Link>
+            <a className="button nav-appointment" href={`tel:${hospitalConfig.phone.replace(/\s/g, '')}`} onClick={closeNavigation}>Call Us</a>
           </nav>
         </div>
       </header>
