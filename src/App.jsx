@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { Activity, ArrowRight, BedDouble, Building2, ChevronRight, Clock3, ExternalLink, MapPin, MessageCircle, Microscope, Phone, ShieldCheck, Stethoscope } from 'lucide-react'
+import { ArrowRight, Building2, ChevronRight, Clock3, ExternalLink, MapPin, MessageCircle, Microscope, Phone, ShieldCheck } from 'lucide-react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import { PageBanner, ServiceCard } from './components/Cards'
@@ -81,8 +81,6 @@ function AssuranceSection() {
 }
 
 function Home() {
-  const serviceIcons = [Stethoscope, BedDouble, Activity, Microscope, Building2]
-
   return (
     <>
       <Seo title="Home" description="Grays Medical Centre in Nyamasaria, Kisumu provides outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care."/>
@@ -100,20 +98,6 @@ function Home() {
             </div>
             <span className="hero-image-note">Grays Medical Centre · Nyamasaria, Kisumu</span>
           </div>
-        </div>
-      </section>
-
-      <section className="highlights" aria-label="Grays Medical Centre services">
-        <div className="container highlight-grid">
-          {services.map((service, index) => {
-            const Icon = serviceIcons[index]
-            return (
-              <Link className="highlight" to={`/services/${service.slug}`} key={service.slug}>
-                <div className="highlight-icon"><Icon/></div>
-                <div><h3>{service.name}</h3><p>{service.summary}</p></div>
-              </Link>
-            )
-          })}
         </div>
       </section>
 
@@ -315,7 +299,7 @@ function Contact() {
             </div>
           </div>
           <div className="map-wrap">
-            <iframe title="Map showing Grays Medical Centre at Plus Code VQMP+9V in Kisumu" src="https://www.google.com/maps?q=VQMP%2B9V%20Kisumu%20Kenya&output=embed" loading="lazy"/>
+            <iframe title="Interactive Google Map showing Grays Medical Centre at Plus Code VQMP+9V in Kisumu" src={hospitalConfig.mapEmbedUrl} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"/>
           </div>
         </div>
       </section>

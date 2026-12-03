@@ -8,6 +8,7 @@ export const hospitalConfig = {
   whatsappNumber: '+254 705 036 665',
   openingHours: 'Open 24 hours, daily',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=VQMP%2B9V%20Grays%20Medical%20Centre%20Kisumu',
+  mapEmbedUrl: 'https://www.google.com/maps?q=VQMP%2B9V%20Grays%20Medical%20Centre%20Kisumu&output=embed',
   tagline: 'Excellent Care Closer Home',
   colors: { primary: '#063B73', secondary: '#0878C9', accent: '#DCEEFF' },
   social: {

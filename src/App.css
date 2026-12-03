@@ -41,15 +41,6 @@
 .emergency-button { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.5); box-shadow: none; }
 .emergency-button:hover { background: #fff; color: var(--primary); }
 
-.highlights { background: #fff; position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
-.highlight-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
-.highlight { display: flex; align-items: center; gap: var(--spacing-md); min-height: 120px; padding: 22px 26px; border-right: 1px solid var(--line); }
-.highlight:hover h3 { color: var(--secondary); }
-.highlight:first-child { border-left: 1px solid var(--line); }
-.highlight-icon { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); color: var(--secondary); }
-.highlight h3 { font-size: 15px; margin: 0 0 4px; }
-.highlight p { font-size: 12px; margin: 0; line-height: 1.4; }
-
 .section-heading > span, .page-banner span { color: var(--secondary); font-size: 12px; letter-spacing: 2.2px; font-weight: 800; }
 .section-heading h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.22; letter-spacing: -1.7px; margin: var(--spacing-sm) 0 var(--spacing-md); }
 .section-heading p { max-width: 620px; margin: 0; }
@@ -284,10 +275,7 @@ textarea { resize: vertical; }
   .nav { gap: 12px; }
   .nav > a:not(.button) { font-size: 12px; }
   .nav { margin-left: var(--spacing-lg); }
-  .highlight-grid { grid-template-columns: 1fr 1fr; }
   .assurance-grid { grid-template-columns: 1fr 1fr; }
-  .highlight:nth-child(2) { border-right: 0; }
-  .highlight:nth-child(3), .highlight:nth-child(4) { border-top: 1px solid var(--line); }
   .doctors-grid, .doctors-grid.large { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -337,9 +325,6 @@ textarea { resize: vertical; }
   .hero-copy h1 { font-size: 48px; }
   .hero-copy > p { font-size: 16px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
-  .highlight-grid { grid-template-columns: 1fr; }
-  .highlight, .highlight:first-child { min-height: 88px; padding: 14px 18px; border: 0; border-bottom: 1px solid var(--line); }
-  .highlight:last-child { border-bottom: 0; }
   .services-grid, .values-grid, .news-grid, .doctors-grid, .doctors-grid.large, .info-grid { grid-template-columns: 1fr; }
   .mission-list, .why-list { grid-template-columns: 1fr; }
   .assurance-grid { grid-template-columns: 1fr; }
