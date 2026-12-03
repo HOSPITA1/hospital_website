@@ -100,6 +100,7 @@ export default function Header() {
             <NavLink to="/" end onClick={closeNavigation} className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
             {renderDropdown('about', 'About Us', location.pathname === '/about', [
               { label: 'About Grays', to: '/about' },
+              { label: 'Patient Care Assurance', to: '/about#care-assurance' },
               { label: 'Facility & Registration', to: '/about#facility-records' },
             ])}
             {renderDropdown('services', 'Services', location.pathname.startsWith('/services'), [
@@ -111,7 +112,7 @@ export default function Header() {
                 {label}
               </NavLink>
             ))}
-            <a className="button nav-appointment" href={`tel:${hospitalConfig.phone.replace(/\s/g, '')}`} onClick={closeNavigation}>Call Us</a>
+            <Link className="button nav-appointment" to="/appointment" onClick={closeNavigation}>Book Appointment</Link>
           </nav>
         </div>
       </header>

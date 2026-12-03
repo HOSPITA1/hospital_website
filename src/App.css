@@ -42,7 +42,7 @@
 .emergency-button:hover { background: #fff; color: var(--primary); }
 
 .highlights { background: #fff; position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
-.highlight-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.highlight-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
 .highlight { display: flex; align-items: center; gap: var(--spacing-md); min-height: 120px; padding: 22px 26px; border-right: 1px solid var(--line); }
 .highlight:hover h3 { color: var(--secondary); }
 .highlight:first-child { border-left: 1px solid var(--line); }
@@ -192,6 +192,13 @@
 .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gap); }
 .value-card { background: #fff; padding: var(--spacing-xl); border-radius: 8px; border-top: 4px solid var(--secondary); }
 .value-card svg { color: var(--secondary); }
+.assurance-section { background: var(--soft); }
+.assurance-statement { max-width: 900px; margin: 0 auto var(--spacing-2xl); padding: var(--spacing-xl); border-left: 4px solid var(--secondary); background: #fff; color: var(--ink); font-size: 16px; }
+.assurance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--grid-gap); }
+.assurance-card { padding: var(--spacing-lg); border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.assurance-card svg { color: var(--secondary); }
+.assurance-card h3 { margin: var(--spacing-md) 0 var(--spacing-xs); font-size: 17px; }
+.assurance-card p { margin: 0; font-size: 14px; }
 .department-list { display: grid; gap: var(--spacing-xl); }
 .department-row { display: grid; grid-template-columns: 42% 58%; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .department-row img { width: 100%; height: 100%; min-height: 330px; object-fit: cover; }
@@ -276,6 +283,7 @@ textarea { resize: vertical; }
   .nav > a:not(.button) { font-size: 12px; }
   .nav { margin-left: var(--spacing-lg); }
   .highlight-grid { grid-template-columns: 1fr 1fr; }
+  .assurance-grid { grid-template-columns: 1fr 1fr; }
   .highlight:nth-child(2) { border-right: 0; }
   .highlight:nth-child(3), .highlight:nth-child(4) { border-top: 1px solid var(--line); }
   .doctors-grid, .doctors-grid.large { grid-template-columns: 1fr 1fr; }
@@ -329,10 +337,11 @@ textarea { resize: vertical; }
   .hero-copy > p { font-size: 16px; }
   .hero-actions { flex-direction: column; align-items: stretch; }
   .highlight-grid { grid-template-columns: 1fr; }
-  .highlight, .highlight:first-child { border: 0; border-bottom: 1px solid var(--line); }
+  .highlight, .highlight:first-child { min-height: 88px; padding: 14px 18px; border: 0; border-bottom: 1px solid var(--line); }
   .highlight:last-child { border-bottom: 0; }
   .services-grid, .values-grid, .news-grid, .doctors-grid, .doctors-grid.large, .info-grid { grid-template-columns: 1fr; }
   .mission-list, .why-list { grid-template-columns: 1fr; }
+  .assurance-grid { grid-template-columns: 1fr; }
   .about-image > img { height: 360px; }
   .experience-badge { width: 125px; height: 125px; }
   .why-image img { height: 300px; }

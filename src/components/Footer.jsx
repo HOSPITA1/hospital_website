@@ -16,10 +16,10 @@ export default function Footer() {
           </div>
         </div>
         <div><h3>Explore</h3><Link to="/about">About the Centre</Link><Link to="/services">Services</Link><Link to="/patient-information">Patient Information</Link><Link to="/contact">Contact & Directions</Link></div>
-        <div><h3>Publicly Listed Services</h3>{services.map(service => <Link key={service.slug} to={`/services/${service.slug}`}>{service.name}</Link>)}</div>
-        <div><h3>Contact</h3><p><MapPin size={17}/>{hospitalConfig.address}</p><p><Phone size={17}/><a href={`tel:${hospitalConfig.phone.replace(/\s/g, '')}`}>{hospitalConfig.phone}</a></p><p><Phone size={17}/><a href={`tel:${hospitalConfig.alternatePhone.replace(/\s/g, '')}`}>{hospitalConfig.alternatePhone}</a></p><p className="hours-note">Please call to confirm current opening hours.</p></div>
+        <div><h3>Our Services</h3>{services.map(service => <Link key={service.slug} to={`/services/${service.slug}`}>{service.name}</Link>)}</div>
+        <div><h3>Contact</h3><p><MapPin size={17}/>{hospitalConfig.address}</p><p><Phone size={17}/><a href={`tel:${hospitalConfig.phone.replace(/\s/g, '')}`}>{hospitalConfig.phone}</a></p><p><Phone size={17}/><a href={`tel:${hospitalConfig.alternatePhone.replace(/\s/g, '')}`}>{hospitalConfig.alternatePhone}</a></p><p className="hours-note">{hospitalConfig.openingHours}</p></div>
       </div>
-      <div className="footer-bottom"><div className="container"><span>{hospitalConfig.name}</span><span>Public service information should be confirmed directly with the Centre.</span></div></div>
+      <div className="footer-bottom"><div className="container"><span>{hospitalConfig.name}</span><span>For appointment arrangements, opening hours and insurance, call the Centre.</span></div></div>
     </footer>
   )
 }
