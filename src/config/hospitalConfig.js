@@ -1,6 +1,6 @@
 export const hospitalConfig = {
   name: 'Grays Medical Centre - Kisumu',
-  shortName: 'Grays Medical',
+  shortName: 'GRAYS',
   logo: '/favicon.svg',
   address: 'Nyamasaria, Kolwa Central, Kisumu East, Kisumu County, Kenya · Plus Code VQMP+9V',
   phone: '+254 722 550056',
