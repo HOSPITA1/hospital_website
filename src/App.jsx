@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { Activity, ArrowRight, BedDouble, Building2, ChevronRight, Clock3, ExternalLink, MapPin, Microscope, Phone, ShieldCheck, Stethoscope } from 'lucide-react'
+import { Activity, ArrowRight, BedDouble, Building2, ChevronRight, Clock3, ExternalLink, MapPin, MessageCircle, Microscope, Phone, ShieldCheck, Stethoscope } from 'lucide-react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import { PageBanner, ServiceCard } from './components/Cards'
@@ -9,6 +9,12 @@ import { services } from './data/content'
 import './App.css'
 
 const phoneLink = (phone) => `tel:${phone.replace(/\s/g, '')}`
+const whatsappLink = (message) => `https://wa.me/${hospitalConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
+
+function getLocalDateString(date) {
+  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+  return localDate.toISOString().slice(0, 10)
+}
 
 function Seo({ title, description }) {
   const location = useLocation()
@@ -89,7 +95,7 @@ function Home() {
             <h1>Excellent Care<br/><em>Closer Home</em></h1>
             <p>Grays Medical Centre provides outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care in Nyamasaria, Kisumu.</p>
             <div className="hero-actions">
-              <a className="button" href={phoneLink(hospitalConfig.phone)}>Call the Centre <Phone size={17}/></a>
+              <Link className="button" to="/appointment">Book Appointment <MessageCircle size={17}/></Link>
               <Link className="button emergency-button" to="/services">Explore Services <ArrowRight size={17}/></Link>
             </div>
             <span className="hero-image-note">Grays Medical Centre · Nyamasaria, Kisumu</span>
@@ -129,7 +135,7 @@ function Home() {
         <div className="container">
           <SectionHeading eyebrow="OUR SERVICES" title="Care from assessment through recovery" text="Outpatient consultations, inpatient care, physiotherapy, laboratory and diagnostic services, and surgical care in our theatre." align="center"/>
           <div className="services-grid">{services.map(service => <ServiceCard service={service} key={service.slug}/>)}</div>
-          <p className="image-disclaimer">Service photographs are illustrative. Contact the Centre for procedure lists, clinic times and appointment arrangements.</p>
+          <p className="image-disclaimer">Service photographs are illustrative. Request an appointment for any listed service using WhatsApp.</p>
         </div>
       </section>
 
@@ -144,8 +150,8 @@ function Home() {
 
       <section className="appointment-cta">
         <div className="container appointment-cta-inner">
-          <div><span>CONTACT THE CENTRE</span><h2>We’re here to help</h2><p>Ask about opening hours, appointment arrangements and insurance coverage.</p></div>
-          <CallLinks/>
+          <div><span>APPOINTMENT REQUESTS</span><h2>We’re here to help</h2><p>Choose your service and preferred time. Send your appointment request directly through WhatsApp.</p></div>
+          <Link className="button" to="/appointment">Book Appointment <MessageCircle size={17}/></Link>
         </div>
       </section>
     </>
@@ -207,7 +213,7 @@ function ServicesPage() {
       <section className="section">
         <div className="container">
           <div className="services-grid">{services.map(service => <ServiceCard service={service} key={service.slug}/>)}</div>
-          <p className="image-disclaimer">Photographs are illustrative. Contact the Centre for procedure lists, clinic times and appointment arrangements.</p>
+          <p className="image-disclaimer">Photographs are illustrative. All services listed are available to request through the appointment form.</p>
         </div>
       </section>
     </>
@@ -236,8 +242,8 @@ function ServiceDetail() {
             <img src={service.image} alt={`Illustrative image for ${service.name}`} loading="lazy"/>
             <div>
               <span>For current information</span>
-              <p>Call Grays Medical Centre about clinic times, procedure arrangements, fees, referrals and insurer cover.</p>
-              <CallLinks className="call-links-stacked"/>
+              <p>Request this service and your preferred appointment time through WhatsApp. The Centre will reply with the arrangements for your visit.</p>
+              <Link className="button" to="/appointment">Request an Appointment <MessageCircle size={17}/></Link>
             </div>
           </aside>
         </div>
@@ -245,7 +251,7 @@ function ServiceDetail() {
       <section className="section service-detail-cta">
         <div className="container">
           <div><span>VISIT INFORMATION</span><h2>Find us in Nyamasaria, Kisumu</h2></div>
-          <div><Link className="button" to="/contact">Contact & Directions <ArrowRight size={17}/></Link></div>
+          <div><Link className="button" to="/appointment">Book Appointment <MessageCircle size={17}/></Link><Link to="/contact">Contact & Directions <ArrowRight size={17}/></Link></div>
         </div>
       </section>
     </>
@@ -254,10 +260,10 @@ function ServiceDetail() {
 
 const patientQuestions = [
   ['Where is Grays Medical Centre?', 'Grays Medical Centre is in Nyamasaria, Kolwa Central, Kisumu East, Kisumu County. The Google Maps Plus Code is VQMP+9V.'],
-  ['What are the opening hours?', 'The Google Maps listing shows Grays Medical Centre as open 24 hours daily. Call the Centre if you need to confirm arrangements for a specific service or appointment.'],
-  ['Which services are available?', 'Grays Medical Centre provides outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care. Contact the Centre for specific procedure lists, clinic times and appointment arrangements.'],
+  ['What are the opening hours?', 'The Google Maps listing shows Grays Medical Centre as open 24 hours daily.'],
+  ['Which services are available?', 'Outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care are available. Choose the service you need in the appointment form and send your request through WhatsApp.'],
   ['Can I use my insurance?', 'Grays Medical Centre is included in CIC provider panels. Benefits depend on your specific policy and service, so confirm cover with CIC and the Centre before treatment.'],
-  ['Can I book online?', 'This website does not provide online appointment booking. Please call either published phone number to arrange an appointment.'],
+  ['How do I request an appointment?', 'Complete the appointment form on this website. It opens WhatsApp with your details ready to send to the Centre. Your request is received after you tap Send in WhatsApp, and the Centre will reply to confirm your appointment details.'],
 ]
 
 function PatientInformation() {
@@ -288,7 +294,7 @@ function Contact() {
   return (
     <>
       <Seo title="Contact Us" description="Call Grays Medical Centre in Nyamasaria, Kisumu, for current service availability, opening hours and directions."/>
-      <PageBanner eyebrow="CONTACT" title="Contact Grays Medical Centre" description="Call us about opening hours, appointments and insurance details." image="/images/banners/contact.jpg"/>
+      <PageBanner eyebrow="CONTACT" title="Contact Grays Medical Centre" description="Request appointments through WhatsApp, or call us for other enquiries." image="/images/banners/contact.jpg"/>
       <section className="section">
         <div className="container contact-grid">
           <div>
@@ -318,24 +324,72 @@ function Contact() {
 }
 
 function Appointment() {
+  const dateInputRef = useRef(null)
+  const [whatsappRequestUrl, setWhatsappRequestUrl] = useState('')
+
+  useEffect(() => {
+    if (dateInputRef.current) {
+      dateInputRef.current.min = getLocalDateString(new Date())
+    }
+  }, [])
+
+  function handleAppointmentRequest(event) {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const preferredClinician = String(formData.get('preferredClinician') || '').trim()
+    const email = String(formData.get('email') || '').trim()
+    const message = [
+      'Appointment request — Grays Medical Centre, Kisumu',
+      '',
+      `Full name: ${formData.get('fullName')}`,
+      `Phone number: ${formData.get('phone')}`,
+      `Email: ${email || 'Not provided'}`,
+      `Service: ${formData.get('service')}`,
+      `Preferred clinician: ${preferredClinician || 'No preference'}`,
+      `Preferred date: ${formData.get('date')}`,
+      `Preferred time: ${formData.get('time')}`,
+      `Appointment type: ${formData.get('appointmentType')}`,
+      `Reason for appointment: ${formData.get('reason')}`,
+    ].join('\n')
+
+    const requestUrl = whatsappLink(message)
+    setWhatsappRequestUrl(requestUrl)
+    window.open(requestUrl, '_blank', 'noopener,noreferrer')
+  }
+
   return (
     <>
-      <Seo title="Appointment Enquiries" description="Call Grays Medical Centre in Kisumu to arrange an appointment."/>
-      <PageBanner eyebrow="APPOINTMENT ENQUIRIES" title="Speak with the Centre" description="Call Grays Medical Centre to arrange an appointment." image="/images/banners/contact.jpg"/>
-      <section className="section">
-        <div className="container appointment-layout appointment-enquiry">
-          <div>
-            <SectionHeading eyebrow="CALL TO ENQUIRE" title="Confirm availability directly"/>
-            <p>Call Grays Medical Centre to arrange an appointment and discuss clinic times, opening hours or insurance questions. Online appointment requests are not submitted through this website.</p>
-            <div className="appointment-help"><Phone/><div><strong>Primary number</strong><a href={phoneLink(hospitalConfig.phone)}>{hospitalConfig.phone}</a></div></div>
-            <div className="appointment-help"><Phone/><div><strong>Alternate listed number</strong><a href={phoneLink(hospitalConfig.alternatePhone)}>{hospitalConfig.alternatePhone}</a></div></div>
-          </div>
-          <div className="appointment-callout">
-            <MapPin size={28}/>
-            <h3>Planning a visit?</h3>
-            <p>The Centre is open 24 hours daily and is located at Plus Code VQMP+9V, Nyamasaria, Kisumu.</p>
-            <Link className="button" to="/contact">Contact & Directions <ArrowRight size={17}/></Link>
-          </div>
+      <Seo title="Book an Appointment" description="Request an appointment at Grays Medical Centre in Kisumu. Complete the form and send your details directly through WhatsApp."/>
+      <PageBanner eyebrow="BOOK AN APPOINTMENT" title="Appointment Request" description="Choose a service and preferred time. Your request will be sent to Grays Medical Centre through WhatsApp." image="/images/banners/contact.jpg"/>
+      <section className="section appointment-section">
+        <div className="container">
+          <form className="appointment-form appointment-request-form" onSubmit={handleAppointmentRequest}>
+            <div className="appointment-form-heading">
+              <h2>Request your appointment</h2>
+              <p>All services listed on this website are available to request. No advance phone call is needed. Complete the form, then review and send your request in WhatsApp.</p>
+            </div>
+            <div className="form-grid">
+              <label><span className="appointment-field-label">Full Name <span className="required-mark" aria-hidden="true">*</span></span><input name="fullName" type="text" autoComplete="name" placeholder="Enter your full name" maxLength="100" required/></label>
+              <label><span className="appointment-field-label">Phone Number <span className="required-mark" aria-hidden="true">*</span></span><input name="phone" type="tel" autoComplete="tel" placeholder="e.g. +254 700 123 456" minLength="7" maxLength="20" required/></label>
+              <label><span className="appointment-field-label">Email Address <span className="optional-mark">(optional)</span></span><input name="email" type="email" autoComplete="email" placeholder="Enter your email address"/></label>
+              <label><span className="appointment-field-label">Department / Service <span className="required-mark" aria-hidden="true">*</span></span><select name="service" defaultValue="" required><option value="" disabled>Select a service</option>{services.map(service => <option key={service.slug} value={service.name}>{service.name}</option>)}</select></label>
+              <label><span className="appointment-field-label">Preferred Doctor <span className="optional-mark">(optional)</span></span><input name="preferredClinician" type="text" placeholder="Enter a name, if you have a preference" maxLength="100"/></label>
+              <label><span className="appointment-field-label">Preferred Date <span className="required-mark" aria-hidden="true">*</span></span><input ref={dateInputRef} name="date" type="date" required/></label>
+              <label><span className="appointment-field-label">Preferred Time <span className="required-mark" aria-hidden="true">*</span></span><input name="time" type="time" required/></label>
+              <fieldset className="appointment-type-field">
+                <legend>Appointment Type <span className="required-mark" aria-hidden="true">*</span></legend>
+                <div className="appointment-type-options">
+                  <label><input type="radio" name="appointmentType" value="New appointment" defaultChecked required/> New Appointment</label>
+                  <label><input type="radio" name="appointmentType" value="Follow-up"/> Follow-up</label>
+                </div>
+              </fieldset>
+              <label className="appointment-reason"><span className="appointment-field-label">Reason for Appointment <span className="required-mark" aria-hidden="true">*</span></span><textarea name="reason" rows="4" maxLength="500" placeholder="Briefly describe the reason for your visit" required/></label>
+            </div>
+            <p className="appointment-privacy-note">Your details are not saved on this website. WhatsApp will open with your request; please review it and tap Send to submit. Avoid including sensitive medical details in the message.</p>
+            <button className="button whatsapp-submit" type="submit">Send Appointment Request via WhatsApp <MessageCircle size={18}/></button>
+            <p className="appointment-contact-note">WhatsApp destination: {hospitalConfig.whatsappNumber}. The Centre will reply there to confirm your appointment details.</p>
+            {whatsappRequestUrl && <p className="whatsapp-fallback" role="status">If WhatsApp did not open, <a href={whatsappRequestUrl} target="_blank" rel="noreferrer">open your prefilled request here</a>.</p>}
+          </form>
         </div>
       </section>
     </>
