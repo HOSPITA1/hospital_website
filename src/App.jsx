@@ -16,8 +16,14 @@ function Seo({ title, description }) {
     let meta = document.querySelector('meta[name="description"]')
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta) }
     meta.content = description
-    window.scrollTo(0, 0)
-  }, [title, description, location.pathname])
+    if (location.hash) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView()
+      })
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [title, description, location.pathname, location.hash])
   return null
 }
 
@@ -43,7 +49,7 @@ function Home() {
 }
 function PhoneIcon(){ return <Clock3 size={17}/> }
 
-function About() { return <><Seo title="About Us" description="Learn about CityCare Hospital's history, values and clinical leadership."/><PageBanner eyebrow="ABOUT US" title="Care built around people" description="Discover the people, purpose and principles behind CityCare Hospital." image="/images/services/inpatient.jpg"/><section className="section"><div className="container content-grid"><div><SectionHeading eyebrow="OUR HOSPITAL" title="A trusted partner for lifelong health"/><p>CityCare Hospital is a modern healthcare centre committed to delivering safe, accessible and patient-centred care. Our multidisciplinary teams work together to support patients and families with clarity and compassion.</p><p>We combine a welcoming environment with advanced clinical resources, while keeping respect, dignity and communication at the centre of every interaction.</p></div><img className="rounded-image" src="/images/banners/hospital-interior.jpg" alt="Modern CityCare Hospital interior" loading="lazy"/></div></section><section className="section soft-section"><div className="container values-grid">{[['Our Mission','To deliver safe, accessible and personalised healthcare to every patient.'],['Our Vision','To be a trusted healthcare partner recognised for quality and compassion.'],['Our Values','Respect, integrity, teamwork, excellence and patient safety.']].map(([title,text]) => <article className="value-card" key={title}><Award/><h3>{title}</h3><p>{text}</p></article>)}</div></section></> }
+function About() { return <><Seo title="About Us" description="Learn about CityCare Hospital's history, values and clinical leadership."/><PageBanner eyebrow="ABOUT US" title="Care built around people" description="Discover the people, purpose and principles behind CityCare Hospital." image="/images/services/inpatient.jpg"/><section className="section"><div className="container content-grid"><div><SectionHeading eyebrow="OUR HOSPITAL" title="A trusted partner for lifelong health"/><p>CityCare Hospital is a modern healthcare centre committed to delivering safe, accessible and patient-centred care. Our multidisciplinary teams work together to support patients and families with clarity and compassion.</p><p>We combine a welcoming environment with advanced clinical resources, while keeping respect, dignity and communication at the centre of every interaction.</p></div><img className="rounded-image" src="/images/banners/hospital-interior.jpg" alt="Modern CityCare Hospital interior" loading="lazy"/></div></section><section className="section soft-section" id="values"><div className="container values-grid">{[['Our Mission','To deliver safe, accessible and personalised healthcare to every patient.'],['Our Vision','To be a trusted healthcare partner recognised for quality and compassion.'],['Our Values','Respect, integrity, teamwork, excellence and patient safety.']].map(([title,text]) => <article className="value-card" key={title}><Award/><h3>{title}</h3><p>{text}</p></article>)}</div></section></> }
 
 function ServicesPage() { return <><Seo title="Our Services" description="Explore CityCare Hospital medical and support services."/><PageBanner eyebrow="OUR SERVICES" title="Complete care for every need" image="/images/services/radiology.jpg"/><section className="section"><div className="container"><div className="services-grid">{services.map(service => <ServiceCard service={service} key={service.name}/>)}</div></div></section></> }
 
