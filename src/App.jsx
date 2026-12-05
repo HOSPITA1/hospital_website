@@ -63,7 +63,7 @@ function AssuranceSection() {
   const commitments = [
     ['Dignity and respect', 'We will listen to patients and treat each person with dignity, courtesy and respect.'],
     ['Clear explanations', 'We will explain clinical findings, care options, relevant costs and next steps in language patients can understand.'],
-    ['Informed choices', 'Before a procedure, including theatre care, we will discuss the plan, preparation, relevant risks and consent.'],
+    ['Informed choices', 'We explain proposed care, preparation, relevant risks, consent and costs before a procedure.'],
     ['Continuity of care', 'We will provide guidance on follow-up, recovery and referral when another level of care is needed.'],
   ]
 
@@ -71,7 +71,7 @@ function AssuranceSection() {
     <section className="section assurance-section" id="care-assurance">
       <div className="container">
         <SectionHeading eyebrow="OUR PATIENT CARE ASSURANCE" title="Respect, clarity and accountability" text="Our commitment is to make every stage of care understandable, respectful and centred on the patient." align="center"/>
-        <p className="assurance-statement">At Grays Medical Centre, our assurance is to treat every patient with dignity, protect confidentiality, listen with care and explain each step in clear language. Before treatment or a theatre procedure, we will discuss the proposed plan, preparation, relevant risks, consent, expected costs and insurer requirements. We will explain follow-up and help patients understand the next step when specialist or higher-level care is needed. Care decisions are based on clinical assessment; outcomes differ by person, and no ethical provider can guarantee a particular result.</p>
+        <p className="assurance-statement">At St.Georges Medical Center, our assurance is to treat every patient with dignity, protect confidentiality, listen with care and explain each step in clear language. Before treatment or a procedure, we will discuss the proposed plan, preparation, relevant risks, consent and expected costs. We will explain follow-up and help patients understand the next step when specialist or higher-level care is needed.</p>
         <div className="assurance-grid">
           {commitments.map(([title, text]) => <article className="assurance-card" key={title}><ShieldCheck/><h3>{title}</h3><p>{text}</p></article>)}
         </div>
@@ -83,20 +83,20 @@ function AssuranceSection() {
 function Home() {
   return (
     <>
-      <Seo title="Home" description="Grays Medical Centre in Nyamasaria, Kisumu provides outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care."/>
+      <Seo title="Home" description="St.Georges Medical Center is a Level 2 medical clinic in Kolwa Central, Kisumu, near Nyamasaria Market."/>
       <section className="hero">
-        <img className="hero-image" src="/images/banners/grays-medical-centre-exterior.png" alt="Exterior of Grays Medical Centre in Nyamasaria, Kisumu." fetchPriority="high"/>
+        <img className="hero-image" src="/images/banners/hospital-hero.jpg" alt="Illustrative hospital exterior for St.Georges Medical Center" fetchPriority="high"/>
         <div className="hero-overlay"/>
         <div className="container hero-content">
           <div className="hero-copy">
-            <span className="hero-kicker">NYAMASARIA · KISUMU</span>
-            <h1>Excellent Care<br/><em>Closer Home</em></h1>
-            <p>Grays Medical Centre provides outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care in Nyamasaria, Kisumu.</p>
+            <span className="hero-kicker">LEVEL 2 MEDICAL CLINIC · NYAMASARIA</span>
+            <h1>Accessible Care<br/><em>Near You</em></h1>
+            <p>St.Georges Medical Center serves Kolwa Central and the wider Kisumu community from Nyamasaria Market. Open 24 hours.</p>
             <div className="hero-actions">
               <Link className="button" to="/appointment">Book Appointment <MessageCircle size={17}/></Link>
               <Link className="button emergency-button" to="/services">Explore Services <ArrowRight size={17}/></Link>
             </div>
-            <span className="hero-image-note">Grays Medical Centre · Nyamasaria, Kisumu</span>
+            <span className="hero-image-note">St.Georges Medical Center · Kolwa Central, Kisumu</span>
           </div>
         </div>
       </section>
@@ -104,12 +104,12 @@ function Home() {
       <section className="section about-preview">
         <div className="container about-grid">
           <div className="about-image">
-            <img src="/images/banners/hospital-interior.jpg" alt="Illustrative healthcare interior; not confirmed as a Grays Medical Centre facility" loading="lazy"/>
+            <img src="/images/banners/hospital-interior.jpg" alt="Illustrative healthcare interior" loading="lazy"/>
             <span className="photo-caption">Illustrative image</span>
           </div>
           <div className="about-copy">
-            <SectionHeading eyebrow="ABOUT GRAYS" title="Local care in Nyamasaria" text="Grays Medical Centre serves the Kisumu area from Nyamasaria, along the Kisumu–Nairobi Road."/>
-            <p>The Centre’s tagline is “Excellent Care Closer Home.” SHA lists Grays Medical Centre Limited as a private Level 3B facility in Kisumu.</p>
+            <SectionHeading eyebrow="ABOUT ST.GEORGES" title="Local care in Nyamasaria" text="St.Georges Medical Center serves Kolwa Central and nearby Kisumu communities."/>
+            <p>Located near Nyamasaria Market, the Centre is identified publicly as a Level 2 medical clinic and lists 24-hour opening.</p>
             <Link className="button" to="/about">About the Centre <ArrowRight size={17}/></Link>
           </div>
         </div>
@@ -117,7 +117,7 @@ function Home() {
 
       <section className="section">
         <div className="container">
-          <SectionHeading eyebrow="OUR SERVICES" title="Care from assessment through recovery" text="Outpatient consultations, inpatient care, physiotherapy, laboratory and diagnostic services, and surgical care in our theatre." align="center"/>
+          <SectionHeading eyebrow="OUR SERVICES" title="Care for everyday health needs" text="General consultations, outpatient care, diagnostic enquiries and home-health-care support." align="center"/>
           <div className="services-grid">{services.map(service => <ServiceCard service={service} key={service.slug}/>)}</div>
           <p className="image-disclaimer">Service photographs are illustrative. Request an appointment for any listed service using WhatsApp.</p>
         </div>
@@ -127,8 +127,8 @@ function Home() {
 
       <section className="facility-strip">
         <div className="container facility-strip-inner">
-          <div><span>FACILITY REGISTRATION</span><h2>Private Level 3B · Kisumu</h2><p>SHA facility listing · KMPDC registration 016219.</p></div>
-          <Link className="button button-light" to="/about#facility-records">View public records <ArrowRight size={17}/></Link>
+          <div><span>OUR LOCATION</span><h2>Level 2 · Kolwa Central</h2><p>Near Nyamasaria Market, Kisumu.</p></div>
+          <Link className="button button-light" to="/contact">View location <ArrowRight size={17}/></Link>
         </div>
       </section>
 
@@ -145,41 +145,40 @@ function Home() {
 function About() {
   return (
     <>
-      <Seo title="About Us" description="Learn about Grays Medical Centre in Nyamasaria, Kisumu, its care commitments and facility registrations."/>
-      <PageBanner eyebrow="ABOUT GRAYS" title="Grays Medical Centre" description="Excellent Care Closer Home · Nyamasaria, Kisumu" image="/images/services/inpatient.jpg"/>
+      <Seo title="About Us" description="Learn about St.Georges Medical Center in Kolwa Central, Kisumu, near Nyamasaria Market."/>
+      <PageBanner eyebrow="ABOUT ST.GEORGES" title="St.Georges Medical Center" description="Level 2 medical clinic · Kolwa Central, Kisumu" image="/images/services/inpatient.jpg"/>
       <section className="section">
         <div className="container content-grid">
           <div>
             <SectionHeading eyebrow="OUR LOCATION" title="Serving Nyamasaria, Kisumu"/>
-            <p>Grays Medical Centre is in Nyamasaria, Kolwa Central, Kisumu East, along the Kisumu–Nairobi Road. Its Google Maps Plus Code is VQMP+9V, and its tagline is “Excellent Care Closer Home.”</p>
-            <p>The Centre provides outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care. It is open 24 hours daily.</p>
+            <p>St.Georges Medical Center is in Kolwa Central, Kisumu, near Nyamasaria Market. Its public listing shows Plus Code 6GFPVQFR+WC.</p>
+            <p>The Centre lists medical-clinic and home-health-care services and is open 24 hours daily. Confirm the availability of a specific service before travelling.</p>
             <CallLinks/>
           </div>
-          <img className="rounded-image" src="/images/banners/hospital-interior.jpg" alt="Illustrative healthcare interior; not confirmed as a Grays Medical Centre facility" loading="lazy"/>
+          <img className="rounded-image" src="/images/banners/hospital-interior.jpg" alt="Illustrative healthcare interior" loading="lazy"/>
         </div>
       </section>
       <AssuranceSection/>
       <section className="section soft-section" id="facility-records">
         <div className="container">
-          <SectionHeading eyebrow="REGISTRATION & PARTNERS" title="Facility and laboratory records" text="Key registration and provider details for Grays Medical Centre."/>
+          <SectionHeading eyebrow="PUBLIC INFORMATION" title="Location and facility details" text="Information available from the public Google Maps listing."/>
           <div className="values-grid records-grid">
             <article className="value-card">
               <Building2/>
-              <h3>SHA facility listing</h3>
-              <p>SHA’s 2026 contracted-facility listing identifies Grays Medical Centre Limited as a private Level 3B facility in Kisumu. The record shows KMPDC registration 016219, SHA facility ID FID-42-105372-9 and contract CN-21554.</p>
-              <a className="text-link" href="https://sha.go.ke/wp-content/uploads/2026/10/SHIF-Contracted-Facilities-2024-2026.pdf" target="_blank" rel="noreferrer">View SHA listing <ExternalLink size={15}/></a>
+              <h3>Level 2 medical clinic</h3>
+              <p>The public listing identifies St.Georges Medical Center as a Level 2 medical clinic in Kolwa Central, Kisumu.</p>
+              <a className="text-link" href={hospitalConfig.mapsUrl} target="_blank" rel="noreferrer">View Google listing <ExternalLink size={15}/></a>
             </article>
             <article className="value-card">
               <Microscope/>
-              <h3>KMLTTB laboratory entry</h3>
-              <p>The KMLTTB 2026 register lists “GRAYS MEDICAL CENTRE KISUMU” as a Class E laboratory, active through 31 December 2026. The Centre’s laboratory and diagnostic services support clinical assessment and treatment decisions.</p>
-              <a className="text-link" href="https://kmlttb.org/labsverification/view_record.php?id=1572" target="_blank" rel="noreferrer">View register record <ExternalLink size={15}/></a>
+              <h3>Clinical services</h3>
+              <p>The public listing categorises the facility under medical clinic and home-health-care services. Contact the Centre for current tests, investigations and clinical availability.</p>
+              <Link className="text-link" to="/services">View services <ArrowRight size={15}/></Link>
             </article>
             <article className="value-card">
               <ShieldCheck/>
-              <h3>Insurance provider panels</h3>
-              <p>CIC provider panels include Grays Medical Centre. Coverage and service categories depend on the specific policy, so confirm your benefits with CIC and the Centre before treatment.</p>
-              <a className="text-link" href="https://ke.cicinsurancegroup.com/wp-content/uploads/2026/11/COOPCARE-PROVIDER-PANEL-2026-2-2.pdf" target="_blank" rel="noreferrer">View CIC panel <ExternalLink size={15}/></a>
+              <h3>Appointments</h3>
+              <p>Use the appointment request form to send your preferred service, date and time through WhatsApp. Service confirmation is subject to the Centre’s availability.</p>
               <Link className="text-link" to="/patient-information">Patient information <ArrowRight size={15}/></Link>
             </article>
           </div>
@@ -192,12 +191,12 @@ function About() {
 function ServicesPage() {
   return (
     <>
-      <Seo title="Services" description="Explore outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care at Grays Medical Centre."/>
-      <PageBanner eyebrow="SERVICES" title="Care for every stage" description="Outpatient consultations, inpatient care, rehabilitation, diagnostics and theatre-based procedures." image="/images/services/radiology.jpg"/>
+      <Seo title="Services" description="Explore care and health services available through St.Georges Medical Center in Kolwa Central, Kisumu."/>
+      <PageBanner eyebrow="SERVICES" title="Care for everyday needs" description="General medical care, outpatient consultations, diagnostic enquiries and home-health-care support." image="/images/services/radiology.jpg"/>
       <section className="section">
         <div className="container">
           <div className="services-grid">{services.map(service => <ServiceCard service={service} key={service.slug}/>)}</div>
-          <p className="image-disclaimer">Photographs are illustrative. All services listed are available to request through the appointment form.</p>
+          <p className="image-disclaimer">Photographs are illustrative. Confirm the availability of a specific service directly with the Centre.</p>
         </div>
       </section>
     </>
@@ -243,22 +242,22 @@ function ServiceDetail() {
 }
 
 const patientQuestions = [
-  ['Where is Grays Medical Centre?', 'Grays Medical Centre is in Nyamasaria, Kolwa Central, Kisumu East, Kisumu County. The Google Maps Plus Code is VQMP+9V.'],
-  ['What are the opening hours?', 'The Google Maps listing shows Grays Medical Centre as open 24 hours daily.'],
-  ['Which services are available?', 'Outpatient and inpatient care, physiotherapy, laboratory and diagnostic services, and theatre-based surgical care are available. Choose the service you need in the appointment form and send your request through WhatsApp.'],
-  ['Can I use my insurance?', 'Grays Medical Centre is included in CIC provider panels. Benefits depend on your specific policy and service, so confirm cover with CIC and the Centre before treatment.'],
+  ['Where is St.Georges Medical Center?', 'St.Georges Medical Center is in Kolwa Central, Kisumu, near Nyamasaria Market. The public Plus Code is 6GFPVQFR+WC.'],
+  ['What are the opening hours?', 'The Google Maps listing shows St.Georges Medical Center as open 24 hours daily.'],
+  ['Which services are available?', 'The facility is publicly listed as a medical clinic offering general care and home-health-care services. Confirm specific consultations, investigations and availability directly with the Centre.'],
+  ['Can I use my insurance?', 'Insurance acceptance is not confirmed in the public listing. Ask the Centre about your insurer and policy before treatment.'],
   ['How do I request an appointment?', 'Complete the appointment form on this website. It opens WhatsApp with your details ready to send to the Centre. Your request is received after you tap Send in WhatsApp, and the Centre will reply to confirm your appointment details.'],
 ]
 
 function PatientInformation() {
   return (
     <>
-      <Seo title="Patient Information" description="Contact, hours, service and insurance information for patients visiting Grays Medical Centre in Kisumu."/>
+      <Seo title="Patient Information" description="Contact, hours and service information for patients visiting St.Georges Medical Center in Kisumu."/>
       <PageBanner eyebrow="PATIENT INFORMATION" title="Before you visit" description="Contact, opening hours, insurance and service information for patients." image="/images/banners/patient-information.jpg"/>
       <section className="section">
         <div className="container">
           <div className="info-grid">
-            <article className="info-card"><MapPin/><h3>Location</h3><p>Nyamasaria, Kolwa Central, Kisumu East. Plus Code VQMP+9V.</p></article>
+            <article className="info-card"><MapPin/><h3>Location</h3><p>Kolwa Central, Kisumu, near Nyamasaria Market. Plus Code 6GFPVQFR+WC.</p></article>
             <article className="info-card"><Phone/><h3>Contact</h3><p><a href={phoneLink(hospitalConfig.phone)}>{hospitalConfig.phone}</a><br/><a href={phoneLink(hospitalConfig.alternatePhone)}>{hospitalConfig.alternatePhone}</a></p></article>
             <article className="info-card"><Clock3/><h3>Opening hours</h3><p>Open 24 hours, daily.</p></article>
             <article className="info-card"><ShieldCheck/><h3>Insurance</h3><p>Provider-panel scope varies. Check your specific policy with your insurer.</p></article>
@@ -267,7 +266,7 @@ function PatientInformation() {
             <SectionHeading eyebrow="COMMON QUESTIONS" title="Plan your visit"/>
             {patientQuestions.map(([question, answer]) => <details key={question}><summary>{question}<ChevronRight size={18}/></summary><p>{answer}</p></details>)}
           </div>
-          <div className="hours-source-note"><p>The Google Maps listing shows the Centre as open 24 hours daily.</p><a className="text-link" href={hospitalConfig.mapsUrl} target="_blank" rel="noreferrer">View Grays Medical Centre on Google Maps <ExternalLink size={15}/></a></div>
+          <div className="hours-source-note"><p>The Google Maps listing shows the Centre as open 24 hours daily.</p><a className="text-link" href={hospitalConfig.mapsUrl} target="_blank" rel="noreferrer">View St.Georges Medical Center on Google Maps <ExternalLink size={15}/></a></div>
         </div>
       </section>
     </>
@@ -277,8 +276,8 @@ function PatientInformation() {
 function Contact() {
   return (
     <>
-      <Seo title="Contact Us" description="Call Grays Medical Centre in Nyamasaria, Kisumu, for current service availability, opening hours and directions."/>
-      <PageBanner eyebrow="CONTACT" title="Contact Grays Medical Centre" description="Request appointments through WhatsApp, or call us for other enquiries." image="/images/banners/contact.jpg"/>
+      <Seo title="Contact Us" description="Call St.Georges Medical Center near Nyamasaria Market in Kisumu for current service availability and directions."/>
+      <PageBanner eyebrow="CONTACT" title="Contact St.Georges Medical Center" description="Request appointments through WhatsApp, or call us for other enquiries." image="/images/banners/contact.jpg"/>
       <section className="section">
         <div className="container contact-grid">
           <div>
@@ -286,12 +285,11 @@ function Contact() {
             <div className="contact-details">
               <p><strong>Address</strong><span>{hospitalConfig.address}</span></p>
               <p><strong>Telephone</strong><a href={phoneLink(hospitalConfig.phone)}>{hospitalConfig.phone}</a></p>
-              <p><strong>Also listed</strong><a href={phoneLink(hospitalConfig.alternatePhone)}>{hospitalConfig.alternatePhone}</a></p>
-              <p><strong>Postal</strong><span>P.O. Box 9505-40141, Kisumu (listed in 2024; confirm before sending mail)</span></p>
+              <p><strong>WhatsApp</strong><a href={whatsappLink('Hello, I would like to enquire about St.Georges Medical Center.')}>{hospitalConfig.whatsappNumber}</a></p>
               <p><strong>Hours</strong><span>{hospitalConfig.openingHours}</span></p>
             </div>
             <CallLinks/>
-            <p className="map-disclaimer">Grays Medical Centre, Nyamasaria · Plus Code VQMP+9V.</p>
+            <p className="map-disclaimer">St.Georges Medical Center, Kolwa Central · Plus Code 6GFPVQFR+WC.</p>
             <a className="text-link" href={hospitalConfig.mapsUrl} target="_blank" rel="noreferrer">Search directions <ExternalLink size={15}/></a>
             <div className="social-contact">
               <a href={hospitalConfig.social.facebook} target="_blank" rel="noreferrer">Facebook <ExternalLink size={15}/></a>
@@ -299,7 +297,7 @@ function Contact() {
             </div>
           </div>
           <div className="map-wrap">
-            <iframe title="Interactive Google Map showing Grays Medical Centre at Plus Code VQMP+9V in Kisumu" src={hospitalConfig.mapEmbedUrl} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"/>
+            <iframe title="Interactive Google Map showing St.Georges Medical Center near Nyamasaria Market in Kisumu" src={hospitalConfig.mapEmbedUrl} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"/>
           </div>
         </div>
       </section>
@@ -323,7 +321,7 @@ function Appointment() {
     const preferredClinician = String(formData.get('preferredClinician') || '').trim()
     const email = String(formData.get('email') || '').trim()
     const message = [
-      'Appointment request — Grays Medical Centre, Kisumu',
+      'Appointment request — St.Georges Medical Center, Kisumu',
       '',
       `Full name: ${formData.get('fullName')}`,
       `Phone number: ${formData.get('phone')}`,
@@ -343,14 +341,14 @@ function Appointment() {
 
   return (
     <>
-      <Seo title="Book an Appointment" description="Request an appointment at Grays Medical Centre in Kisumu. Complete the form and send your details directly through WhatsApp."/>
-      <PageBanner eyebrow="BOOK AN APPOINTMENT" title="Appointment Request" description="Choose a service and preferred time. Your request will be sent to Grays Medical Centre through WhatsApp." image="/images/banners/contact.jpg"/>
+      <Seo title="Book an Appointment" description="Request an appointment at St.Georges Medical Center in Kisumu. Send details directly through WhatsApp."/>
+      <PageBanner eyebrow="BOOK AN APPOINTMENT" title="Appointment Request" description="Choose a service and preferred time. Your request will be sent to St.Georges Medical Center through WhatsApp." image="/images/banners/contact.jpg"/>
       <section className="section appointment-section">
         <div className="container">
           <form className="appointment-form appointment-request-form" onSubmit={handleAppointmentRequest}>
             <div className="appointment-form-heading">
               <h2>Request your appointment</h2>
-              <p>All services listed on this website are available to request. No advance phone call is needed. Complete the form, then review and send your request in WhatsApp.</p>
+              <p>Submit your preferred service and appointment details. The Centre will confirm availability, preparation requirements and final timing through WhatsApp.</p>
             </div>
             <div className="form-grid">
               <label><span className="appointment-field-label">Full Name <span className="required-mark" aria-hidden="true">*</span></span><input name="fullName" type="text" autoComplete="name" placeholder="Enter your full name" maxLength="100" required/></label>

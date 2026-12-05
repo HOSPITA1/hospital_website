@@ -99,7 +99,7 @@ export default function Header() {
           <nav className={mobileOpen ? 'nav open' : 'nav'} id="main-navigation" aria-label="Main navigation">
             <NavLink to="/" end onClick={closeNavigation} className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
             {renderDropdown('about', 'About Us', location.pathname === '/about', [
-              { label: 'About Grays', to: '/about' },
+              { label: 'About St.Georges', to: '/about' },
               { label: 'Patient Care Assurance', to: '/about#care-assurance' },
               { label: 'Facility & Registration', to: '/about#facility-records' },
             ])}
